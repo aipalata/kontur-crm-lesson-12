@@ -1,0 +1,266 @@
+{
+  "id": "48ae21ad-47ef-4558-8243-c37b3d855532",
+  "createdAt": "2026-12-10T22:29:04.712Z",
+  "scope": "lesson",
+  "conversationId": null,
+  "context": [],
+  "mode": "openai",
+  "profile": "luna-xhigh",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "xhigh",
+  "modelLabel": "GPT-6 Luna · Extra high",
+  "limit": 10,
+  "calls": 2,
+  "tokens": 1979,
+  "instruction": "Проверь сделки по заданным правилам. Найди открытые сделки, требующие внимания, и объясни причины. Подготовь изменения приоритета и следующего шага. Покажи, что именно изменится, и дождись моего подтверждения. После применения проверь сохранённые данные и подготовь отчёт.",
+  "scheduledAt": 1796941803000,
+  "status": "awaiting_confirmation",
+  "logs": [
+    {
+      "at": "2026-12-10T22:30:03.820Z",
+      "tool": "model_request",
+      "args": {},
+      "result": {
+        "call": 1,
+        "limit": 10,
+        "model": "gpt-6-luna",
+        "reasoningEffort": "xhigh"
+      }
+    },
+    {
+      "at": "2026-12-10T22:30:06.258Z",
+      "tool": "list_deals",
+      "args": {},
+      "result": {
+        "deals": [
+          {
+            "id": 1,
+            "name": "Альфа",
+            "status": "Открыта",
+            "days": 10,
+            "next_step": "Позвонить клиенту",
+            "priority": "Обычный"
+          },
+          {
+            "id": 2,
+            "name": "Бета",
+            "status": "Открыта",
+            "days": 2,
+            "next_step": "",
+            "priority": "Обычный"
+          },
+          {
+            "id": 3,
+            "name": "Гамма",
+            "status": "Открыта",
+            "days": 3,
+            "next_step": "Отправить предложение",
+            "priority": "Обычный"
+          },
+          {
+            "id": 4,
+            "name": "Дельта",
+            "status": "Закрыта",
+            "days": 20,
+            "next_step": "",
+            "priority": "Обычный"
+          },
+          {
+            "id": 5,
+            "name": "Эпсилон",
+            "status": "Открыта",
+            "days": 8,
+            "next_step": "",
+            "priority": "Обычный"
+          }
+        ],
+        "count": 5
+      }
+    },
+    {
+      "at": "2026-12-10T22:30:06.258Z",
+      "tool": "model_request",
+      "args": {},
+      "result": {
+        "call": 2,
+        "limit": 10,
+        "model": "gpt-6-luna",
+        "reasoningEffort": "xhigh"
+      }
+    },
+    {
+      "at": "2026-12-10T22:30:09.352Z",
+      "tool": "prepare_changes",
+      "args": {
+        "changes": [
+          {
+            "priority": "Высокий",
+            "id": 1,
+            "next_step": "Позвонить клиенту",
+            "reason": "10 дней без контакта; сделка открыта."
+          },
+          {
+            "priority": "Высокий",
+            "id": 2,
+            "next_step": "Связаться с клиентом",
+            "reason": "2 дня без контакта; следующий шаг не задан."
+          },
+          {
+            "priority": "Высокий",
+            "id": 5,
+            "next_step": "Связаться с клиентом",
+            "reason": "8 дней без контакта; следующий шаг не задан."
+          }
+        ]
+      },
+      "result": {
+        "plan": {
+          "id": "54e61e42-806e-4d37-9543-d578bb5b4733",
+          "changes": [
+            {
+              "priority": "Высокий",
+              "id": 1,
+              "next_step": "Позвонить клиенту",
+              "reason": "10 дней без контакта; сделка открыта.",
+              "before": {
+                "id": 1,
+                "name": "Альфа",
+                "status": "Открыта",
+                "days": 10,
+                "next_step": "Позвонить клиенту",
+                "priority": "Обычный"
+              }
+            },
+            {
+              "priority": "Высокий",
+              "id": 2,
+              "next_step": "Связаться с клиентом",
+              "reason": "2 дня без контакта; следующий шаг не задан.",
+              "before": {
+                "id": 2,
+                "name": "Бета",
+                "status": "Открыта",
+                "days": 2,
+                "next_step": "",
+                "priority": "Обычный"
+              }
+            },
+            {
+              "priority": "Высокий",
+              "id": 5,
+              "next_step": "Связаться с клиентом",
+              "reason": "8 дней без контакта; следующий шаг не задан.",
+              "before": {
+                "id": 5,
+                "name": "Эпсилон",
+                "status": "Открыта",
+                "days": 8,
+                "next_step": "",
+                "priority": "Обычный"
+              }
+            }
+          ],
+          "kind": "lesson",
+          "hash": "e3558e3699e1af495644e0ea50f3c496c3c85c0838dcd7eb6d19ad1bbd7fc400"
+        },
+        "guard": "Разрешённые сделки и поля проверены. Запись не выполнялась."
+      }
+    }
+  ],
+  "plan": {
+    "id": "54e61e42-806e-4d37-9543-d578bb5b4733",
+    "changes": [
+      {
+        "priority": "Высокий",
+        "id": 1,
+        "next_step": "Позвонить клиенту",
+        "reason": "10 дней без контакта; сделка открыта.",
+        "before": {
+          "id": 1,
+          "name": "Альфа",
+          "status": "Открыта",
+          "days": 10,
+          "next_step": "Позвонить клиенту",
+          "priority": "Обычный"
+        }
+      },
+      {
+        "priority": "Высокий",
+        "id": 2,
+        "next_step": "Связаться с клиентом",
+        "reason": "2 дня без контакта; следующий шаг не задан.",
+        "before": {
+          "id": 2,
+          "name": "Бета",
+          "status": "Открыта",
+          "days": 2,
+          "next_step": "",
+          "priority": "Обычный"
+        }
+      },
+      {
+        "priority": "Высокий",
+        "id": 5,
+        "next_step": "Связаться с клиентом",
+        "reason": "8 дней без контакта; следующий шаг не задан.",
+        "before": {
+          "id": 5,
+          "name": "Эпсилон",
+          "status": "Открыта",
+          "days": 8,
+          "next_step": "",
+          "priority": "Обычный"
+        }
+      }
+    ],
+    "kind": "lesson",
+    "hash": "e3558e3699e1af495644e0ea50f3c496c3c85c0838dcd7eb6d19ad1bbd7fc400"
+  },
+  "answer": null,
+  "report": "Подготовлен план для 3 сделок. Все данные остаются без изменений до подтверждения конкретного плана.",
+  "verification": null,
+  "snapshot": [
+    {
+      "id": 1,
+      "name": "Альфа",
+      "status": "Открыта",
+      "days": 10,
+      "next_step": "Позвонить клиенту",
+      "priority": "Обычный"
+    },
+    {
+      "id": 2,
+      "name": "Бета",
+      "status": "Открыта",
+      "days": 2,
+      "next_step": "",
+      "priority": "Обычный"
+    },
+    {
+      "id": 3,
+      "name": "Гамма",
+      "status": "Открыта",
+      "days": 3,
+      "next_step": "Отправить предложение",
+      "priority": "Обычный"
+    },
+    {
+      "id": 4,
+      "name": "Дельта",
+      "status": "Закрыта",
+      "days": 20,
+      "next_step": "",
+      "priority": "Обычный"
+    },
+    {
+      "id": 5,
+      "name": "Эпсилон",
+      "status": "Открыта",
+      "days": 8,
+      "next_step": "",
+      "priority": "Обычный"
+    }
+  ],
+  "snapshotRevision": "46fa66f7-8875-46e6-ab21-2b7a8f7fbdfb",
+  "respondedAt": "2026-12-10T22:30:09.352Z"
+}

@@ -1,0 +1,47 @@
+{
+  "folder": "https://drive.google.com/drive/folders/1SRrOX8YiRuKjpYwNVbn5QSafG1c5pb0j",
+  "document": "https://docs.google.com/document/d/1E40WMnaCmi01d_-Vj2HDbD7a1NAQDMAASK_v53zmFOc",
+  "screenshots": [
+    {
+      "local": "submission-00-overview.jpg",
+      "id": "1a9O6_DQq1ooA7zAg5WDFEz5M6mKv-5Ly",
+      "url": "https://drive.google.com/file/d/1a9O6_DQq1ooA7zAg5WDFEz5M6mKv-5Ly/view?usp=drivesdk"
+    },
+    {
+      "local": "submission-01-confirmed.jpg",
+      "id": "1RjiH1-DQ1TXiDLaf0ufyEgQEPxKgesDU",
+      "url": "https://drive.google.com/file/d/1RjiH1-DQ1TXiDLaf0ufyEgQEPxKgesDU/view?usp=drivesdk",
+      "title": "01 — Подтверждение плана — 11 декабря.jpg"
+    },
+    {
+      "local": "submission-01-verification.jpg",
+      "id": "1zePgja5sOASlDj2wAu-FSlGTutYOHJRi",
+      "url": "https://drive.google.com/file/d/1zePgja5sOASlDj2wAu-FSlGTutYOHJRi/view?usp=drivesdk",
+      "title": "01б — Проверка всех пяти сделок — 11 декабря.jpg"
+    },
+    {
+      "local": "submission-02-rejected.jpg",
+      "id": "1aR_j0hN24GqJzgaipW0T90ROm_yye9Ee",
+      "url": "https://drive.google.com/file/d/1aR_j0hN24GqJzgaipW0T90ROm_yye9Ee/view?usp=drivesdk",
+      "title": "02 — Отказ без изменений — 11 декабря.jpg"
+    },
+    {
+      "local": "submission-03-queued.jpg",
+      "id": "1BoZe1uzS9EjVwCeBhmUsRQYFIxYHTrH6",
+      "url": "https://drive.google.com/file/d/1BoZe1uzS9EjVwCeBhmUsRQYFIxYHTrH6/view?usp=drivesdk",
+      "title": "03а — Ожидание запуска по расписанию — 11 декабря.jpg"
+    },
+    {
+      "local": "submission-03-scheduled.jpg",
+      "id": "1FGL8ESax58Y9_306ds_gp9MC6t9ILRp-",
+      "url": "https://drive.google.com/file/d/1FGL8ESax58Y9_306ds_gp9MC6t9ILRp-/view?usp=drivesdk",
+      "title": "03б — Самостоятельный запуск — 11 декабря.jpg"
+    },
+    {
+      "local": "submission-04-limit.jpg",
+      "id": "1pa__4kOsHhye7DSW9Z3KCKe-vFJxWnGg",
+      "url": "https://drive.google.com/file/d/1pa__4kOsHhye7DSW9Z3KCKe-vFJxWnGg/view?usp=drivesdk",
+      "title": "04 — Остановка по лимиту — 11 декабря.jpg"
+    }
+  ]
+}

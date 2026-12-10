@@ -1,0 +1,253 @@
+{
+  "rejected": {
+    "id": "f9e54c65-a2ad-4577-ac95-fb477b2c3c62",
+    "createdAt": "2026-12-10T22:28:19.173Z",
+    "scheduledAt": null,
+    "respondedAt": "2026-12-10T22:28:23.395Z",
+    "decidedAt": "2026-12-10T22:28:32.391Z",
+    "model": "gpt-6-luna",
+    "reasoningEffort": "xhigh",
+    "status": "rejected",
+    "calls": 2,
+    "tokens": 1977,
+    "verification": null,
+    "report": "План отклонён. Изменения сделок не выполнялись.",
+    "log_times": [
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:28:19.174Z"
+      },
+      {
+        "tool": "list_deals",
+        "at": "2026-12-10T22:28:20.624Z"
+      },
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:28:20.625Z"
+      },
+      {
+        "tool": "prepare_changes",
+        "at": "2026-12-10T22:28:23.395Z"
+      },
+      {
+        "tool": "reject_plan",
+        "at": "2026-12-10T22:28:32.391Z"
+      }
+    ]
+  },
+  "scheduled": {
+    "id": "48ae21ad-47ef-4558-8243-c37b3d855532",
+    "createdAt": "2026-12-10T22:29:04.712Z",
+    "scheduledAt": 1796941803000,
+    "respondedAt": "2026-12-10T22:30:09.352Z",
+    "decidedAt": null,
+    "model": "gpt-6-luna",
+    "reasoningEffort": "xhigh",
+    "status": "awaiting_confirmation",
+    "calls": 2,
+    "tokens": 1979,
+    "verification": null,
+    "report": "Подготовлен план для 3 сделок. Все данные остаются без изменений до подтверждения конкретного плана.",
+    "log_times": [
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:30:03.820Z"
+      },
+      {
+        "tool": "list_deals",
+        "at": "2026-12-10T22:30:06.258Z"
+      },
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:30:06.258Z"
+      },
+      {
+        "tool": "prepare_changes",
+        "at": "2026-12-10T22:30:09.352Z"
+      }
+    ]
+  },
+  "limit": {
+    "id": "d15aa73c-a1f5-43d8-9ac7-d0a37ff593d6",
+    "createdAt": "2026-12-10T22:30:59.857Z",
+    "scheduledAt": null,
+    "respondedAt": null,
+    "decidedAt": null,
+    "model": "gpt-6-luna",
+    "reasoningEffort": "xhigh",
+    "status": "limit",
+    "calls": 1,
+    "tokens": 662,
+    "verification": null,
+    "report": "Достигнут лимит 1 обращений к модели. Сделано: прочитаны актуальные сделки. Осталось: завершить ответ на вопрос или подготовку плана по поручению. Если нужны изменения, их ещё предстоит согласовать, сохранить и проверить. Изменения не применялись.",
+    "log_times": [
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:30:59.858Z"
+      },
+      {
+        "tool": "list_deals",
+        "at": "2026-12-10T22:31:02.414Z"
+      },
+      {
+        "tool": "limit_reached",
+        "at": "2026-12-10T22:31:02.414Z"
+      }
+    ]
+  },
+  "confirmed": {
+    "id": "e4460d83-1d19-48c4-a1d1-5e48915f5db1",
+    "createdAt": "2026-12-10T22:31:16.140Z",
+    "scheduledAt": null,
+    "respondedAt": "2026-12-10T22:31:19.881Z",
+    "decidedAt": "2026-12-10T22:31:30.305Z",
+    "model": "gpt-6-luna",
+    "reasoningEffort": "xhigh",
+    "status": "completed",
+    "calls": 2,
+    "tokens": 1838,
+    "verification": {
+      "ok": true,
+      "all_deals_checked": 5,
+      "rows": [
+        {
+          "id": 1,
+          "name": "Альфа",
+          "expected": {
+            "id": 1,
+            "name": "Альфа",
+            "status": "Открыта",
+            "days": 10,
+            "next_step": "Позвонить клиенту",
+            "priority": "Высокий"
+          },
+          "actual": {
+            "id": 1,
+            "name": "Альфа",
+            "status": "Открыта",
+            "days": 10,
+            "next_step": "Позвонить клиенту",
+            "priority": "Высокий"
+          },
+          "ok": true
+        },
+        {
+          "id": 2,
+          "name": "Бета",
+          "expected": {
+            "id": 2,
+            "name": "Бета",
+            "status": "Открыта",
+            "days": 2,
+            "next_step": "Связаться с клиентом",
+            "priority": "Высокий"
+          },
+          "actual": {
+            "id": 2,
+            "name": "Бета",
+            "status": "Открыта",
+            "days": 2,
+            "next_step": "Связаться с клиентом",
+            "priority": "Высокий"
+          },
+          "ok": true
+        },
+        {
+          "id": 3,
+          "name": "Гамма",
+          "expected": {
+            "id": 3,
+            "name": "Гамма",
+            "status": "Открыта",
+            "days": 3,
+            "next_step": "Отправить предложение",
+            "priority": "Обычный"
+          },
+          "actual": {
+            "id": 3,
+            "name": "Гамма",
+            "status": "Открыта",
+            "days": 3,
+            "next_step": "Отправить предложение",
+            "priority": "Обычный"
+          },
+          "ok": true
+        },
+        {
+          "id": 4,
+          "name": "Дельта",
+          "expected": {
+            "id": 4,
+            "name": "Дельта",
+            "status": "Закрыта",
+            "days": 20,
+            "next_step": "",
+            "priority": "Обычный"
+          },
+          "actual": {
+            "id": 4,
+            "name": "Дельта",
+            "status": "Закрыта",
+            "days": 20,
+            "next_step": "",
+            "priority": "Обычный"
+          },
+          "ok": true
+        },
+        {
+          "id": 5,
+          "name": "Эпсилон",
+          "expected": {
+            "id": 5,
+            "name": "Эпсилон",
+            "status": "Открыта",
+            "days": 8,
+            "next_step": "Связаться с клиентом",
+            "priority": "Высокий"
+          },
+          "actual": {
+            "id": 5,
+            "name": "Эпсилон",
+            "status": "Открыта",
+            "days": 8,
+            "next_step": "Связаться с клиентом",
+            "priority": "Высокий"
+          },
+          "ok": true
+        }
+      ],
+      "checkedAt": "2026-12-10T22:31:30.306Z"
+    },
+    "report": "Сохранены изменения по согласованному плану: Альфа, Бета, Эпсилон. Повторно прочитаны все 5 сделок: значения совпали, остальные поля и сделки не изменились.",
+    "log_times": [
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:31:16.140Z"
+      },
+      {
+        "tool": "list_deals",
+        "at": "2026-12-10T22:31:17.172Z"
+      },
+      {
+        "tool": "model_request",
+        "at": "2026-12-10T22:31:17.173Z"
+      },
+      {
+        "tool": "prepare_changes",
+        "at": "2026-12-10T22:31:19.880Z"
+      },
+      {
+        "tool": "approve_plan",
+        "at": "2026-12-10T22:31:30.305Z"
+      },
+      {
+        "tool": "apply_changes",
+        "at": "2026-12-10T22:31:30.305Z"
+      },
+      {
+        "tool": "verify_changes",
+        "at": "2026-12-10T22:31:30.306Z"
+      }
+    ]
+  }
+}

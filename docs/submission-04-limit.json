@@ -1,0 +1,141 @@
+{
+  "id": "d15aa73c-a1f5-43d8-9ac7-d0a37ff593d6",
+  "createdAt": "2026-12-10T22:30:59.857Z",
+  "scope": "lesson",
+  "conversationId": null,
+  "context": [],
+  "mode": "openai",
+  "profile": "luna-xhigh",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "xhigh",
+  "modelLabel": "GPT-6 Luna · Extra high",
+  "limit": 1,
+  "calls": 1,
+  "tokens": 662,
+  "instruction": "Проверь сделки по заданным правилам. Найди открытые сделки, требующие внимания, и объясни причины. Подготовь изменения приоритета и следующего шага. Покажи, что именно изменится, и дождись моего подтверждения. После применения проверь сохранённые данные и подготовь отчёт.",
+  "scheduledAt": null,
+  "status": "limit",
+  "logs": [
+    {
+      "at": "2026-12-10T22:30:59.858Z",
+      "tool": "model_request",
+      "args": {},
+      "result": {
+        "call": 1,
+        "limit": 1,
+        "model": "gpt-6-luna",
+        "reasoningEffort": "xhigh"
+      }
+    },
+    {
+      "at": "2026-12-10T22:31:02.414Z",
+      "tool": "list_deals",
+      "args": {},
+      "result": {
+        "deals": [
+          {
+            "id": 1,
+            "name": "Альфа",
+            "status": "Открыта",
+            "days": 10,
+            "next_step": "Позвонить клиенту",
+            "priority": "Обычный"
+          },
+          {
+            "id": 2,
+            "name": "Бета",
+            "status": "Открыта",
+            "days": 2,
+            "next_step": "",
+            "priority": "Обычный"
+          },
+          {
+            "id": 3,
+            "name": "Гамма",
+            "status": "Открыта",
+            "days": 3,
+            "next_step": "Отправить предложение",
+            "priority": "Обычный"
+          },
+          {
+            "id": 4,
+            "name": "Дельта",
+            "status": "Закрыта",
+            "days": 20,
+            "next_step": "",
+            "priority": "Обычный"
+          },
+          {
+            "id": 5,
+            "name": "Эпсилон",
+            "status": "Открыта",
+            "days": 8,
+            "next_step": "",
+            "priority": "Обычный"
+          }
+        ],
+        "count": 5
+      }
+    },
+    {
+      "at": "2026-12-10T22:31:02.414Z",
+      "tool": "limit_reached",
+      "args": {},
+      "result": {
+        "completed": [
+          "list_deals"
+        ],
+        "pending": [
+          "answer_question_or_prepare_changes"
+        ]
+      }
+    }
+  ],
+  "plan": null,
+  "answer": null,
+  "report": "Достигнут лимит 1 обращений к модели. Сделано: прочитаны актуальные сделки. Осталось: завершить ответ на вопрос или подготовку плана по поручению. Если нужны изменения, их ещё предстоит согласовать, сохранить и проверить. Изменения не применялись.",
+  "verification": null,
+  "snapshot": [
+    {
+      "id": 1,
+      "name": "Альфа",
+      "status": "Открыта",
+      "days": 10,
+      "next_step": "Позвонить клиенту",
+      "priority": "Обычный"
+    },
+    {
+      "id": 2,
+      "name": "Бета",
+      "status": "Открыта",
+      "days": 2,
+      "next_step": "",
+      "priority": "Обычный"
+    },
+    {
+      "id": 3,
+      "name": "Гамма",
+      "status": "Открыта",
+      "days": 3,
+      "next_step": "Отправить предложение",
+      "priority": "Обычный"
+    },
+    {
+      "id": 4,
+      "name": "Дельта",
+      "status": "Закрыта",
+      "days": 20,
+      "next_step": "",
+      "priority": "Обычный"
+    },
+    {
+      "id": 5,
+      "name": "Эпсилон",
+      "status": "Открыта",
+      "days": 8,
+      "next_step": "",
+      "priority": "Обычный"
+    }
+  ],
+  "snapshotRevision": "defbb2da-6a85-4d7b-a163-22a6011547a7"
+}

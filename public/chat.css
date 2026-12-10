@@ -1,0 +1,242 @@
+/* One workspace, two continuous panes. Only conversation and table rows scroll. */
+.dialog-ui {
+  --workspace-bg: #fff;
+  --workspace-line: #e5ebe8;
+  --workspace-ink: #293d35;
+  --workspace-muted: #6f7e76;
+  overflow: hidden;
+}
+.dialog-ui .app-shell { height: 100dvh; min-height: 400px; overflow: hidden; }
+.dialog-ui .main-shell { height: 100dvh; display: flex; flex-direction: column; }
+.dialog-ui .topbar { height: 64px; flex-shrink: 0; background: var(--workspace-bg); border-color: var(--workspace-line); }
+.dialog-ui main { max-width: none; padding: 0; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
+.dialog-ui .view { height: 100%; min-height: 0; }
+.dialog-ui #view-history, .dialog-ui #view-rules { overflow-y: auto; padding: 30px; }
+.dialog-ui .conversation-layout {
+  height: 100%; min-height: 0; display: grid;
+  grid-template-columns: minmax(350px, .72fr) minmax(0, 1.28fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--workspace-bg);
+}
+.conversation-panel, .conversation-deals, .deals-workspace {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--workspace-bg); overflow: hidden;
+}
+.conversation-deals { border-left: 1px solid var(--workspace-line); }
+.deals-workspace { flex: 1; }
+.conversation-heading, .workspace-heading {
+  height: 64px; min-height: 64px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+  border-bottom: 1px solid var(--workspace-line);
+}
+.conversation-heading > div:not(.agent-symbol), .workspace-heading > div { min-width: 0; }
+.conversation-heading .agent-symbol { margin: 0; width: 34px; height: 36px; border-radius: 10px; flex-shrink: 0; }
+.conversation-heading .agent-symbol .icon { width: 19px; height: 19px; }
+.conversation-heading h1, .workspace-heading h2 {
+  font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -.35px; color: var(--workspace-ink);
+}
+.workspace-heading h2 { display: flex; align-items: center; gap: 8px; }
+.conversation-heading p, .workspace-heading p {
+  font-size: 12px; line-height: 1.5; color: var(--workspace-muted); margin-top: 5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.workspace-heading .count-tag { color: #64746b; background: #f0f4f1; font-size: 11px; }
+.conversation-model, .conversation-deals .table-toolbar {
+  min-height: 44px; height: 44px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px; padding: 6px 20px;
+  border-bottom: 1px solid var(--workspace-line);
+  background: var(--workspace-bg);
+}
+.conversation-model label { font-size: 11px; color: var(--workspace-muted); white-space: nowrap; }
+.conversation-model select { font-size: 12px; width: auto; max-width: 100%; padding: 7px 9px; border-color: #dce5df; color: #456351; background: #fff; }
+.conversation-model #model-label { display: none; }
+.conversation-deals .table-toolbar { justify-content: space-between; }
+.conversation-deals .segmented { background: #f0f4f2; }
+.conversation-deals .segmented button { color: #66776e; font-size: 12px; }
+.conversation-deals .segmented button.selected { color: #2e5441; }
+.conversation-deals .record-count { font-size: 11px; color: var(--workspace-muted); }
+.conversation-scroll {
+  position: relative; min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #cad7ce transparent;
+}
+.conversation-feed { display: flex; flex-direction: column; gap: 23px; padding: 24px 20px; min-height: 100%; max-width: 850px; margin: auto; }
+.chat-welcome { margin: auto; padding: 20px 8px 32px; max-width: 490px; }
+.welcome-symbol { display: grid; place-items: center; width: 48px; height: 48px; background: #edf6f1; color: #497d60; border-radius: 14px; margin-bottom: 22px; }
+.welcome-symbol .icon { width: 25px; height: 25px; }
+.chat-welcome h2 { font-size: 25px; line-height: 1.3; letter-spacing: -.6px; font-weight: 600; color: var(--workspace-ink); }
+.chat-welcome p { font-size: 14px; line-height: 1.8; color: var(--workspace-muted); margin-top: 13px; }
+.chat-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; margin-top: 24px; }
+.chat-suggestions button { font-size: 13px; line-height: 1.5; text-align: left; background: #fff; border: 1px solid #dfe7e1; border-radius: 8px; color: #486853; padding: 10px 12px; }
+.chat-suggestions button:hover { background: #f2f7f3; border-color: #b9d1c0; }
+.dialog-message { display: flex; gap: 9px; align-items: flex-start; min-width: 0; }
+.dialog-message.user { align-self: flex-end; max-width: 90%; }
+.dialog-message.user > div { background: #edf5ef; border: 1px solid #e3ece5; border-radius: 12px 12px 3px 12px; padding: 11px 13px; font-size: 15px; line-height: 1.7; color: #324e3b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog-message.user.decision > div { font-size: 12px; padding: 8px 11px; background: #f5f7f5; color: #65796a; border-color: #e6ece7; }
+.dialog-avatar { width: 27px; height: 28px; display: grid; place-items: center; flex-shrink: 0; background: #edf6ef; color: #598464; border-radius: 8px; margin-top: 1px; }
+.dialog-avatar .icon { width: 16px; height: 16px; }
+.dialog-message-content { min-width: 0; flex: 1; }
+.dialog-message-name { display: flex; gap: 9px; align-items: center; font-size: 11px; font-weight: 600; color: #52705c; margin-bottom: 7px; }
+.dialog-message-name time { font-size: 10px; font-weight: 400; color: #87958a; }
+.dialog-text { font-size: 15px; line-height: 1.75; color: #304638; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog-message.error .dialog-text { color: #9c554d; }
+.conversation-composer-area { padding: 14px 18px 10px; border-top: 1px solid var(--workspace-line); background: #fff; flex-shrink: 0; }
+.conversation-composer { border: 1px solid #d8e2db; border-radius: 11px; padding: 12px 12px 9px; background: #fff; }
+.conversation-composer:focus-within { border-color: #82a78d; box-shadow: 0 0 0 2px #4c855b0a; }
+.conversation-composer #instruction { display: block; width: 100%; border: 0; outline: none !important; resize: none; background: transparent; padding: 0; min-height: 47px; max-height: 150px; box-shadow: none; font-size: 15px; line-height: 1.65; color: #354e3c; }
+.conversation-composer #instruction::placeholder { color: #8d9d90; }
+.composer-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 7px; }
+.composer-actions > span { display: none; }
+.composer-actions .button { font-size: 12px; min-height: 36px; padding: 8px 12px; }
+.composer-safety { display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 10px; color: #7d8f80; margin-top: 8px; }
+.composer-safety .icon { width: 12px; height: 12px; }
+.chat-notice { background: #fff8e9; border: 1px solid #ece1c7; color: #8c7445; border-radius: 8px; padding: 10px; font-size: 13px; margin-bottom: 10px; }
+/* No card, margin, radius or shadow around the CRM register. */
+.conversation-deals .table-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: none; scrollbar-width: thin; scrollbar-gutter: stable; }
+.conversation-deals .table-scroll:focus-visible { outline: 2px solid #0a8a7c77; outline-offset: -2px; }
+.conversation-deals .deals-table { width: 100%; min-width: 610px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.conversation-deals .col-deal { width: 150px; }
+.conversation-deals .col-status { width: 88px; }
+.conversation-deals .col-contact { width: 92px; }
+.conversation-deals .col-next { width: auto; }
+.conversation-deals .col-priority { width: 100px; }
+.conversation-deals .deals-table th { position: sticky; top: 0; z-index: 2; padding: 8px 8px; background: #f6f8f7; color: #64766c; font-size: 11px; font-weight: 550; border: 0; border-bottom: 1px solid var(--workspace-line); white-space: normal; }
+.conversation-deals .deals-table th:first-child { width: auto; padding-left: 20px; }
+.conversation-deals .deals-table td { height: 48px; padding: 9px 8px; font-size: 13px; border-bottom: 1px solid #eaf0ec; vertical-align: middle; }
+.conversation-deals .deals-table td:first-child { padding-left: 20px; }
+.conversation-deals .deals-table th:last-child, .conversation-deals .deals-table td:last-child { padding-right: 20px; }
+.conversation-deals .deals-table tbody tr:hover { background: #f6faf7; }
+.conversation-deals .deal-attention td:first-child { box-shadow: inset 3px 0 #d9b677; }
+.conversation-deals .deal-closed { background: #fafbfc; }
+.conversation-deals .deal-name { gap: 7px; min-width: 0; flex-wrap: wrap; }
+.conversation-deals .deal-meta { font-size: 10px; color: #83938a; margin: 0; }
+.deal-chat-button { border: 0; background: none; color: #304a3b; font-size: 14px; font-weight: 600; line-height: 1.4; padding: 0; text-align: left; overflow-wrap: anywhere; }
+.deal-chat-button:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.crm-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; white-space: nowrap; color: #427760; background: #edf6f0; border: 1px solid #e1ece4; border-radius: 5px; padding: 4px 6px; }
+.crm-status::before { content: ''; width: 5px; height: 5px; background: #6d9d7c; border-radius: 50%; }
+.crm-status.closed { background: #f0f2f4; border-color: #e6eaed; color: #77828b; }
+.crm-status.closed::before { background: #98a2aa; }
+.conversation-deals .days-value { font-size: 12px; white-space: normal; line-height: 1.7; }
+.conversation-deals .next-step { display: block; max-width: none; white-space: normal; font-size: 14px; line-height: 1.65; color: #334d40; overflow-wrap: anywhere; }
+.conversation-deals .next-step.missing { font-size: 12px; color: #9c753d; display: flex; align-items: center; gap: 5px; }
+.conversation-deals .next-step .icon { width: 13px; height: 13px; }
+.conversation-deals .priority { font-size: 11px; white-space: normal; text-align: center; padding: 4px 6px; }
+.conversation-deals .table-note { flex-shrink: 0; display: flex; align-items: center; gap: 7px; min-height: 32px; margin: 0; background: #fff; border-top: 1px solid var(--workspace-line); font-size: 11px; line-height: 1.7; padding: 7px 20px; color: #76897b; }
+.conversation-deals .table-note .icon { width: 13px; height: 13px; }
+.conversation-picker { margin: 27px 11px 20px; min-width: 0; }
+.conversation-picker .button { font-size: 12px; width: 100%; margin-bottom: 20px; justify-content: flex-start; }
+.conversation-picker label { font-size: 10px; color: #82927d; letter-spacing: .6px; text-transform: uppercase; display: block; margin: 0 0 9px; }
+.conversation-picker select { width: 100%; font-size: 12px; border-color: #e1e8df; color: #5e7758; padding: 9px; background: #fafcf8; min-width: 0; }
+.dialog-plan { margin-top: 13px; border: 1px solid #dce6da; background: #fff; border-radius: 10px; overflow: hidden; }
+.dialog-plan-heading { padding: 13px 14px; border-bottom: 1px solid #e9eee6; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.dialog-plan-heading strong { font-size: 14px; font-weight: 600; color: #4b6842; }
+.dialog-plan-heading > span { font-size: 10px; white-space: nowrap; color: #917643; background: #fbf5e5; padding: 3px 6px; border-radius: 5px; }
+.dialog-plan article { padding: 13px 14px; border-bottom: 1px solid #eaf0e5; }
+.dialog-plan article h3 { font-size: 14px; color: #4a6540; }
+.dialog-plan article h3 small { font-size: 11px; font-weight: 400; color: #829575; margin-left: 7px; }
+.dialog-plan article p { font-size: 13px; color: #8d7955; line-height: 1.65; margin: 5px 0 10px; }
+.dialog-plan article > small { font-size: 11px; color: #7c9070; }
+.dialog-change { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; font-size: 14px; }
+.dialog-change > span { font-size: 11px; color: #7d9071; }
+.dialog-change > div { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; line-height: 1.6; overflow-wrap: anywhere; color: #90a17f; }
+.dialog-change del { color: #87997b; }
+.dialog-change ins { text-decoration: none; background: #ecf5e8; border-radius: 4px; padding: 2px 6px; color: #52753c; }
+.dialog-plan-actions { padding: 12px 14px; display: flex; gap: 8px; background: #f7faf4; flex-wrap: wrap; }
+.dialog-plan-actions .button { font-size: 12px; }
+.dialog-plan-actions .primary { flex: 1; }
+.dialog-plan-note { font-size: 11px; color: #7e9270; background: #fbfdf8; padding: 9px 14px; line-height: 1.7; }
+.dialog-verified { margin-top: 12px; display: flex; align-items: flex-start; gap: 8px; background: #eef7e9; border: 1px solid #deecd4; border-radius: 9px; padding: 12px; color: #5c7f49; font-size: 13px; line-height: 1.7; }
+.dialog-verified .icon { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; }
+.dialog-details { margin-top: 11px; color: #7d936e; font-size: 11px; }
+.dialog-details > summary { cursor: pointer; line-height: 1.8; }
+.dialog-tool-log { margin-top: 9px; border-top: 1px solid #e7eedf; padding-top: 5px; }
+.dialog-tool-log > details { padding: 6px 0; border-bottom: 1px solid #edf3e6; }
+.dialog-tool-log > details summary { cursor: pointer; color: #7f966e; }
+.dialog-tool-log pre { font-size: 11px; line-height: 1.7; background: #f5f8f1; padding: 10px; border-radius: 7px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; color: #698456; }
+.dialog-tool-log a { font-size: 11px; display: inline-block; margin-top: 9px; }
+.dialog-typing { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #7a9365; padding: 5px 0; }
+.dialog-typing i { width: 5px; height: 5px; border-radius: 50%; background: #9ab380; animation: chatpulse 1.3s infinite; }
+.dialog-typing i:nth-child(2) { animation-delay: .15s; }
+.dialog-typing i:nth-child(3) { animation-delay: .3s; }
+.dialog-typing span { margin-left: 4px; }
+@keyframes chatpulse { 50% { opacity: .25; } }
+.new-chat-messages { position: sticky; bottom: 15px; display: block; margin: 0 auto 15px; border: 1px solid #cfe0bf; border-radius: 22px; background: #fff; color: #648449; padding: 8px 13px; font-size: 12px; box-shadow: 0 3px 13px #30471d18; }
+.lesson-scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+.lesson-scenarios > article { padding: 23px; }
+.lesson-scenarios h2 { font-size: 17px; }
+.lesson-scenarios p { font-size: 14px; line-height: 1.8; color: #7a9068; margin: 11px 0 20px; }
+.lesson-scenarios .button { font-size: 13px; }
+.lesson-assignment { padding: 15px 22px; margin-bottom: 22px; color: #7c9465; font-size: 13px; }
+.lesson-assignment summary { cursor: pointer; color: #607e46; }
+.lesson-assignment p { line-height: 1.9; margin: 14px 0; }
+.lesson-history-title { margin: 28px 0 18px; font-size: 18px; }
+#mobile-deals, #back-to-chat { display: none; }
+@media (min-width: 1600px) {
+  .dialog-ui .conversation-layout { grid-template-columns: minmax(390px, .68fr) minmax(0, 1.32fr); }
+}
+@media (max-width: 1100px) {
+  .dialog-ui .conversation-layout { grid-template-columns: minmax(325px, .72fr) minmax(0, 1.28fr); }
+  .conversation-heading, .workspace-heading { padding-left: 18px; padding-right: 18px; }
+  .conversation-heading h1 { font-size: 17px; }
+  .conversation-model, .conversation-deals .table-toolbar { padding-left: 18px; padding-right: 18px; }
+  .conversation-model { gap: 7px; }
+  .conversation-model label { font-size: 10px; }
+  .conversation-model select { font-size: 11px; }
+}
+@media (max-width: 900px) {
+  .dialog-ui .conversation-layout { display: flex; flex-direction: column; }
+  .conversation-panel { height: 100%; flex: 1; }
+  .conversation-deals { display: none; }
+  .conversation-layout.show-deals .conversation-panel { display: none; }
+  .conversation-layout.show-deals .conversation-deals { display: flex; height: 100%; border-left: 0; }
+  .conversation-layout.show-deals #back-to-chat { display: inline-flex; margin-left: auto; font-size: 11px; min-height: 32px; padding: 6px 10px; }
+  #mobile-deals { display: inline-flex; margin-left: auto; min-height: 33px; padding: 7px 9px; font-size: 11px; gap: 5px; }
+  #mobile-deals span { font-size: 10px; color: #718865; }
+  .conversation-heading p { max-width: 340px; }
+  .lesson-scenarios { grid-template-columns: 1fr; }
+  .lesson-scenarios > article { padding: 21px; }
+  .lesson-scenarios p { margin: 9px 0 15px; }
+}
+@media (max-width: 720px) {
+  .dialog-ui .app-shell { display: flex; flex-direction: column; }
+  .dialog-ui .sidebar { position: relative; flex-shrink: 0; padding: 13px 14px 0; }
+  .dialog-ui .sidebar .brand { font-size: 24px; }
+  .dialog-ui .sidebar nav { display: grid; margin-top: 13px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dialog-ui .nav-item { font-size: 11px; min-height: 36px; padding: 8px 5px; border-radius: 8px 8px 0 0; }
+  .dialog-ui .nav-item .icon { width: 14px; height: 14px; }
+  .dialog-ui .conversation-picker { position: absolute; right: 13px; top: 11px; display: flex; margin: 0; gap: 7px; max-width: 54%; align-items: center; }
+  .dialog-ui .conversation-picker label { display: none; }
+  .dialog-ui .conversation-picker .button { flex-shrink: 0; font-size: 10px; min-height: 31px; white-space: nowrap; margin: 0; padding: 6px 8px; width: auto; }
+  .dialog-ui .conversation-picker select { display: block; width: 105px; max-width: 115px; min-width: 0; padding: 6px 5px; font-size: 10px; line-height: 1.4; border-radius: 7px; }
+  .dialog-ui .main-shell { height: auto; min-height: 0; flex: 1; width: 100%; margin-left: 0; }
+  .dialog-ui .topbar { height: 38px; min-height: 38px; padding: 0 15px; }
+  .dialog-ui .breadcrumb { font-size: 10px; }
+  .dialog-ui .breadcrumb > :first-child { display: none; }
+  .dialog-ui .connection { font-size: 10px; }
+  .conversation-heading, .workspace-heading { height: 64px; min-height: 64px; padding: 10px 16px; gap: 9px; }
+  .conversation-heading h1, .workspace-heading h2 { font-size: 16px; }
+  .conversation-heading p, .workspace-heading p { font-size: 11px; max-width: 220px; margin-top: 4px; }
+  .conversation-heading .agent-symbol { width: 31px; height: 32px; }
+  .conversation-model, .conversation-deals .table-toolbar { min-height: 44px; height: 44px; padding: 5px 16px; gap: 8px; }
+  .conversation-model select { font-size: 12px; padding: 6px 8px; }
+  .conversation-model label { font-size: 10px; }
+  .conversation-deals .segmented button { font-size: 10px; padding: 6px 8px; }
+  .conversation-deals .record-count { font-size: 10px; }
+  .conversation-feed { padding: 19px 15px; gap: 22px; }
+  .chat-welcome { padding: 13px 9px 24px; }
+  .chat-welcome h2 { font-size: 23px; }
+  .dialog-message { gap: 8px; }
+  .dialog-message.user > div, .dialog-text { font-size: 16px; }
+  .dialog-avatar { width: 25px; height: 26px; }
+  .conversation-composer-area { padding: 10px 12px 8px; }
+  .conversation-composer { padding: 10px 11px 9px; }
+  .conversation-composer #instruction { font-size: 16px; min-height: 43px; }
+  .composer-actions { margin-top: 4px; }
+  .composer-actions .button { min-height: 34px; padding: 7px 11px; }
+  .composer-safety { font-size: 9px; margin-top: 7px; gap: 4px; }
+  .composer-safety .icon { width: 10px; height: 10px; }
+  .conversation-deals .table-note { padding-left: 16px; padding-right: 16px; font-size: 10px; }
+  .dialog-ui #view-history, .dialog-ui #view-rules { padding: 23px 15px; }
+  .dialog-plan-actions .primary { flex-basis: 160px; }
+  .dialog-details { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .dialog-typing i { animation: none; } }

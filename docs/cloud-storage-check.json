@@ -1,0 +1,48 @@
+{
+  "workspace": "210c29fb-3c5f-4965-8be5-a26507ff187d",
+  "run": "31387c7d-2ea9-42e9-a34a-06756acaa833",
+  "status": "completed",
+  "postgresReadVerified": true,
+  "deals": [
+    {
+      "id": 1,
+      "name": "Альфа",
+      "status": "Открыта",
+      "days": 10,
+      "next_step": "Позвонить клиенту",
+      "priority": "Высокий"
+    },
+    {
+      "id": 2,
+      "name": "Бета",
+      "status": "Открыта",
+      "days": 2,
+      "next_step": "Связаться с клиентом",
+      "priority": "Высокий"
+    },
+    {
+      "id": 3,
+      "name": "Гамма",
+      "status": "Открыта",
+      "days": 3,
+      "next_step": "Отправить предложение",
+      "priority": "Обычный"
+    },
+    {
+      "id": 4,
+      "name": "Дельта",
+      "status": "Закрыта",
+      "days": 20,
+      "next_step": "",
+      "priority": "Обычный"
+    },
+    {
+      "id": 5,
+      "name": "Эпсилон",
+      "status": "Открыта",
+      "days": 8,
+      "next_step": "Связаться с клиентом",
+      "priority": "Высокий"
+    }
+  ]
+}
