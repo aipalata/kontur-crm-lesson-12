@@ -2,10 +2,11 @@
 
 - Приложение: https://kontur-crm-lesson-12.vercel.app/
 - Репозиторий: https://github.com/aipalata/kontur-crm-lesson-12
+- ZIP: https://drive.google.com/file/d/1ZZttrD4SeWDhcWSh_uPvArQpjqdqRGH4/view
 - Отчёт: https://docs.google.com/document/d/1E40WMnaCmi01d_-Vj2HDbD7a1NAQDMAASK_v53zmFOc/edit
 - Папка материалов: https://drive.google.com/drive/folders/1SRrOX8YiRuKjpYwNVbn5QSafG1c5pb0j
 
-Статус первой публикации: READY, Production, Node.js 24, регион fra1, исходники взяты из GitHub main (первый проверенный commit `56ae5b5`). Последующие изменения main публикуются автоматически благодаря установленной Git-связи.
+Статус публикации: READY, Production, Node.js 24, регион fra1, исходники взяты из GitHub main. Проверенный код приложения — commit `19abd51`; последующие изменения материалов main публикуются автоматически благодаря установленной Git-связи. Папка материалов, отчёт и ZIP открыты по ссылке на чтение.
 
 Вход и самостоятельный ввод API-ключа не требуются. В новом браузере создаются пять исходных сделок и отдельная история. Cookie HttpOnly связывает браузер с учебным пространством в Supabase. Данные переживают отдельные вызовы серверных функций. Локальная версия продолжает работать с SQLite на диске.
 

@@ -1,0 +1,18 @@
+{
+  "application": "https://kontur-crm-lesson-12.vercel.app/",
+  "repository": "https://github.com/aipalata/kontur-crm-lesson-12",
+  "report": "https://docs.google.com/document/d/1E40WMnaCmi01d_-Vj2HDbD7a1NAQDMAASK_v53zmFOc",
+  "folder": "https://drive.google.com/drive/folders/1SRrOX8YiRuKjpYwNVbn5QSafG1c5pb0j",
+  "archive": "https://drive.google.com/file/d/1ZZttrD4SeWDhcWSh_uPvArQpjqdqRGH4/view",
+  "verifiedCodeCommit": "19abd516b6e1b3961c4ee51b4f354b11804d38c9",
+  "automaticTests": 24,
+  "liveOpenAICases": 4,
+  "storage": "Supabase PostgreSQL",
+  "organization": "aipalata's Org",
+  "model": "gpt-6-luna",
+  "reasoning": "xhigh",
+  "openAIKeyExpectedExpiry": "2026-12-17",
+  "keyStorage": "Vercel Production Secret, excluded from repository and archive",
+  "googleDriveAccess": "anyone with link, reader",
+  "reportPages": 7
+}
