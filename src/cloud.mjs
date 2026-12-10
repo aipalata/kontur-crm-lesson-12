@@ -57,7 +57,7 @@ export class CloudCRM {
       });
     }catch(e){if(e.status===409)return false;throw e;}
   }
-  async tick(){const ids=await this.backend.due();let started=0;for(const id of ids)if(await this.process(id))started++;return {started};}
+  async tick(){const ids=await this.backend.due();const results=await Promise.all(ids.map(id=>this.process(id)));return {started:results.filter(Boolean).length};}
 }
 
 export function productionService(env=process.env) {

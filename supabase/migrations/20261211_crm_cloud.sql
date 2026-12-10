@@ -71,5 +71,5 @@ begin
   raise exception 'Unknown backend operation';
 end;
 $$;
-revoke all on function public.crm_backend(text,text,uuid,uuid,jsonb,timestamptz) from public;
+revoke all on function public.crm_backend(text,text,uuid,uuid,jsonb,timestamptz) from public, authenticated;
 grant execute on function public.crm_backend(text,text,uuid,uuid,jsonb,timestamptz) to anon;

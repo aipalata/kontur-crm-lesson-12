@@ -4,7 +4,7 @@
 
 [Публичный репозиторий](https://github.com/aipalata/kontur-crm-lesson-12) · [Отчёт с проверками](https://docs.google.com/document/d/1E40WMnaCmi01d_-Vj2HDbD7a1NAQDMAASK_v53zmFOc/edit) · [Материалы занятия 12](https://drive.google.com/drive/folders/1SRrOX8YiRuKjpYwNVbn5QSafG1c5pb0j)
 
-Адрес опубликованного приложения и проверенный commit указаны в [docs/deployment.md](docs/deployment.md).
+**Рабочее приложение:** <https://kontur-crm-lesson-12.vercel.app/>. Вход и ввод ключа не требуются. Сведения о развёртывании — в [docs/deployment.md](docs/deployment.md).
 
 ## Как пользоваться
 

@@ -11,7 +11,7 @@
     "start": "node --env-file-if-exists=.env.local src/server.mjs",
     "dev": "node --env-file-if-exists=.env.local --watch src/server.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check src/core.mjs && node --check src/server.mjs && node --check public/app.js && node --check public/chat.js && node --check public/open-crm.js && node --check src/cloud.mjs && node --check api/index.mjs",
+    "check": "node --check src/core.mjs && node --check src/server.mjs && node --check public/app.js && node --check public/chat.js && node --check public/open-crm.js && node --check src/cloud.mjs && node --check api/index.mjs && node --check scripts/check-deployment.mjs",
     "build": "npm run check"
   },
   "dependencies": {

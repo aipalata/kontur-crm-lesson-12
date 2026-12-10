@@ -1,0 +1,39 @@
+{
+  "base": "https://kontur-crm-lesson-12.vercel.app",
+  "checkedAt": "2026-12-10T23:12:50.895Z",
+  "model": "gpt-6-luna",
+  "cases": {
+    "confirmed": {
+      "id": "ac289765-aa1f-4462-9ce2-c2e66ae1c335",
+      "status": "completed",
+      "calls": 2,
+      "tokens": 1871,
+      "verified": true
+    },
+    "rejected": {
+      "id": "41fda613-e51e-4bbe-87da-1588cd2b2b5b",
+      "status": "rejected",
+      "calls": 2,
+      "tokens": 2027,
+      "verified": true
+    },
+    "limit": {
+      "id": "32faef09-baaa-4925-8ca5-28a123a0560c",
+      "status": "limit",
+      "calls": 1,
+      "tokens": 664,
+      "verified": true
+    },
+    "scheduled": {
+      "id": "91d7e67d-e677-40aa-b194-364ecfdc3e42",
+      "status": "awaiting_confirmation",
+      "calls": 2,
+      "tokens": 1768,
+      "scheduledAt": 1796944432018,
+      "startedAt": 1796944433789,
+      "delayMs": 1771,
+      "verified": true
+    }
+  },
+  "crossOriginBlocked": true
+}
